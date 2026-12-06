@@ -1,67 +1,42 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
-let GLOBAL_BROKEN = false; // ← outside everything, no closure issues
-let GLOBAL_LAST_TIME = 0;
-
-export function useScrollBreaker(lenisRef, sectionIds, pauseDuration = 200) {
-  const lastScroll = useRef(0);
-
+export function useScrollBreaker(lenisRef) {
   useEffect(() => {
-    let cleanup;
+    const lenis = lenisRef.current;
+    const desktop = matchMedia('(min-width: 768px) and (pointer: fine)');
+    const header = document.querySelector('header');
+    const headings = [...document.querySelectorAll('[data-scroll-stop]')];
+    let previous = window.scrollY;
+    let pauseTimer;
+    let paused = false;
 
-    const init = () => {
-      if (!lenisRef || !lenisRef.current) return false;
-      const lenis = lenisRef.current;
+    function onScroll({ scroll, isScrolling }) {
+      const from = previous;
+      previous = scroll;
+      if (paused || !desktop.matches || isScrolling !== 'smooth' || from === scroll) return;
 
-      const getThresholds = () =>
-        sectionIds
-          .map(id => document.getElementById(id))
-          .filter(Boolean)
-          .map(el => ({ id: el.id, top: el.offsetTop }))
-          .filter(({ top }) => top > 100);
-
-      const handleScroll = ({ scroll }) => {
-        if (GLOBAL_BROKEN) return;
-        if (Date.now() - GLOBAL_LAST_TIME < 1500) return;
-
-        const direction = scroll > lastScroll.current ? 'down' : 'up';
-        lastScroll.current = scroll;
-
-        const crossed = getThresholds().find(({ top }) => {
-          const buffer = top < 800 ? 40 : 30;
-          return Math.abs(scroll - top) < buffer;
-        });
-
-       if (crossed) {
-  GLOBAL_BROKEN = true;
-  GLOBAL_LAST_TIME = Date.now();
-
-  // Snap exactly to section top, then freeze
-  lenis.scrollTo(crossed.top, { 
-    immediate: true,  // no animation, just snap
-    force: true       // override any ongoing scroll
-  });
-  
-  // Small delay so the snap renders before stopping
-  setTimeout(() => lenis.stop(), 16); // one frame later
-
-  setTimeout(() => {
-    lenis.start();
-    GLOBAL_BROKEN = false;
-  }, pauseDuration);
-}
-      };
-
-      lenis.on('scroll', handleScroll);
-      return () => lenis.off('scroll', handleScroll);
+      const inset = header.getBoundingClientRect().bottom + 16;
+      const down = scroll > from;
+      const ordered = down ? headings : [...headings].reverse();
+      for (const heading of ordered) {
+        const stop = Math.round(heading.getBoundingClientRect().top + window.scrollY - inset);
+        if (!(down ? from < stop && scroll >= stop : from > stop && scroll <= stop)) continue;
+        paused = true;
+        lenis.scrollTo(stop, { immediate: true, force: true });
+        previous = stop;
+        lenis.stop();
+        pauseTimer = setTimeout(() => {
+          lenis.start();
+          paused = false;
+        }, 380);
+        break;
+      }
+    }
+    lenis.on('scroll', onScroll);
+    return () => {
+      lenis.off('scroll', onScroll);
+      clearTimeout(pauseTimer);
+      if (paused) lenis.start();
     };
-
-    const interval = setInterval(() => {
-      const result = init();
-      if (result) { cleanup = result; clearInterval(interval); }
-    }, 100);
-
-    return () => { clearInterval(interval); cleanup?.(); };
-  }, []);
+  }, [lenisRef]);
 }
-// this

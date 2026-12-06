@@ -172,4 +172,3 @@ export default function ESP32ProjectSection() {
     </section>
   );
 }
-useGLTF.preload('/model1.glb');

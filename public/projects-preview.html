@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected work — Sharanprakash R Kasbag</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f3eddf;--ink:#171615;--line:#55504b}
+body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(91%,1400px);margin:auto}
+header,.project-meta,.archive-row{display:flex;align-items:baseline;justify-content:space-between;gap:1em}
+header{border-bottom:1px solid var(--line);padding:4vh 0 2vh}
+h1,h2,summary{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;line-height:.96;margin:0}
+h1{font-size:clamp(3rem,8vw,8rem)}
+a{color:inherit;text-underline-offset:.3em}
+header a,small{font: .8rem/1.5 monospace}
+article{background:var(--ink);padding:3vh 0 5vh;border-bottom:1px solid var(--line)}
+@media(min-height:650px) and (min-width:720px){article{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center}}
+.project-meta{margin:.2rem 0 1rem;color:#ccc5b8}
+figure{margin:0;background:#222b2b;display:grid;place-items:center;height:clamp(230px,52svh,620px);overflow:hidden}
+figure img,figure video{width:100%;height:100%;min-height:0;object-fit:contain}
+article:nth-child(3) figure{background:#2a2627}
+.caption{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start;margin-top:1.5rem}
+h2{font-size:clamp(3.1rem,7vw,7rem)}
+p{font-size:clamp(1rem,1.4vw,1.3rem);max-width:46ch;margin:0 0 .65em}
+details{position:relative;background:var(--paper);color:var(--ink);padding:clamp(1.2rem,4vw,4rem);margin:3rem 0 5rem}
+summary{cursor:pointer;font-size:clamp(2.1rem,4vw,4rem);padding:.25em 0}
+.archive-row{padding:1em 0;border-top:1px solid #bbb2a6;text-decoration:none}
+.archive-row:hover strong,.archive-row:focus-visible strong{text-decoration:underline}
+small{text-align:right}
+@media(max-width:719px){.caption{display:block}.caption h2{margin-bottom:1rem}figure{height:37svh}header{align-items:center}.archive-row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){article{position:static}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Selected work</h1><a href="#archive">Explore more ↓</a></header>
+<section aria-label="Four featured projects">
+<article><div class="project-meta"><small>01 / 04</small><small>Medical imaging · WebGL</small></div>
+<figure><img src="diomede.png" alt="Diomede medical scan viewer interface"></figure>
+<div class="caption"><h2>Diomede</h2><div><p>A browser for CT and MRI scans. I separated scan processing from the viewer so the interface can respond while the data is being prepared.</p><a href="https://diomede-viewer.vercel.app/">Open viewer ↗</a></div></div></article>
+<article><div class="project-meta"><small>02 / 04</small><small>Systems programming · Rust</small></div>
+<figure><video controls playsinline preload="none" poster="Feather.webp" src="feather.mp4" aria-label="Feather browser demonstration"></video></figure>
+<div class="caption"><h2>Feather</h2><div><p>What should a browser keep in memory when a tab is idle? I explored saving inactive tab state to disk and bringing it back on demand.</p><a href="https://github.com/Goldyeti2006/Feather">View source ↗</a></div></div></article>
+<article><div class="project-meta"><small>03 / 04</small><small>Hardware integration · Flutter</small></div>
+<figure><img loading="lazy" src="Esp32.webp" alt="ESP32 hardware project"></figure>
+<div class="caption"><h2>Twiny</h2><div><p>A mobile interface for a wireless security lab. I connected a Flutter app to an ESP32 over Bluetooth and worked across both sides of the connection.</p></div></div></article>
+<article><div class="project-meta"><small>04 / 04</small><small>Security research · Lab write-up</small></div>
+<figure><img loading="lazy" src="CTF.png" alt="Kobold security lab write-up"></figure>
+<div class="caption"><h2>Kobold</h2><div><p>A white-box study of a container management application. I traced how its frontend and Go backend handle authentication and documented my findings.</p></div></div></article>
+</section>
+<details id="archive"><summary>Explore more</summary>
+<a class="archive-row" href="https://github.com/Goldyeti2006/Termsassist"><strong>Termsassist</strong><small>Terminal reference tool ↗</small></a>
+<a class="archive-row" href="https://github.com/Goldyeti2006/WiFi-Guardian-Sensing"><strong>WiFi Guardian Sensing</strong><small>Wireless intrusion detection ↗</small></a>
+<a class="archive-row" href="https://github.com/Goldyeti2006/A_Portfolio_App"><strong>Portfolio App</strong><small>Flutter package experiments ↗</small></a>
+<a class="archive-row" href="https://github.com/Goldyeti2006/API-pers"><strong>API-pers</strong><small>SaaS API wrapper ↗</small></a>
+<a class="archive-row" href="https://github.com/Goldyeti2006/BHV"><strong>BHV</strong><small>Behavioral Health Vault ↗</small></a>
+<a class="archive-row" href="https://github.com/Goldyeti2006/Bus_tracker"><strong>Bus tracker</strong><small>Repository ↗</small></a>
+<a class="archive-row" href="https://github.com/Goldyeti2006/Pomodoro"><strong>Pomodoro</strong><small>Repository ↗</small></a>
+</details>
+</main>
+<script>
+const archive = document.querySelector('#archive');
+document.querySelector('header a').addEventListener('click', () => { archive.open = true; });
+</script>
+</body></html>

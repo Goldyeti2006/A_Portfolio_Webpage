@@ -1,32 +1,12 @@
 import CyclingText from "./CyclingText";
 import './App.css';
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import EyeballModel from "./EyeballModel.jsx";
-
+import RobotMascot from './RobotMascot';
 
 export default function Home({ startTransition }) {
-  const navigate = useNavigate();
-  const handleNavClick = (targetId) => {
-    startTransition(targetId);
-    // 2. Start : black liquid curve animation
-    startTransition(); 
-    setTimeout(() => {
-      const target = document.querySelector(targetId);
-      if (target) {
-        // Lenis will still keep it physically smooth
-        window.scrollTo({
-          top: target.offsetTop,
-          behavior: 'instant' 
-        });
-      }
-    }, 800); 
-  };
   return (
     
     <div className="min-h-screen flex flex-col justify-center py-20">
-      <div className="flex justify-center">
+      <div data-scroll-stop className="flex justify-center">
       <div className="w-64">  {/* Fixed width large enough for longest word */}
         <CyclingText 
           words={['Greetings', 'ご挨拶', 'Grüße', 'ನಮಸ್ತೆ', 'Salutations']} 
@@ -36,7 +16,7 @@ export default function Home({ startTransition }) {
       </div>
       </div>
       <div className="flex lg:flex-row flex-col justify-center items-center">
-        <div className="w-3/4  px-8">
+        <div className="w-full md:w-3/4 md:px-8">
       {/* Decorative */}
       <div className="text-[#FF3831] text-2xl">//</div>
       
@@ -94,14 +74,7 @@ export default function Home({ startTransition }) {
           group-hover:text-[#FF3831]`}>Explore My Work →</span>
       </button>
        </div>
-       <div className="w-full lg:w-1/4 h-[500px]">
-       <Canvas camera={{position:[0,0,4], fav: 50}}>
-          {/* Matches your Ambient Light setup */}
-          <ambientLight intensity={0.5} />
-          <directionalLight position={[5, 5, 5]} />
-          <EyeballModel />
-        </Canvas>
-       </div>
+       <RobotMascot />
        </div>
     </div>
   )

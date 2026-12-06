@@ -1,42 +1,28 @@
-import { useEffect, useState, lazy, useRef, useCallback } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import Header from './Header';
+import CursorPreview, { desktopPointer } from './CursorPreview';
 import Home from './Home';
 import HeroReveal from './HeroReveal';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import ProjectFolder from './ProjectFolder';
 import Contact from './Contact';
 import LoadingScreen from './LoadingScreen';
-import ESP32ProjectSection from './ESP32ProjectSection';
 import PageTransition from './PageTransition';
 import { useScrollBreaker } from './useScrollBreaker';
-import CyclingText from './CyclingText';
 import './index.css';
 import AboutMe from './Aboutme';
 import ProjectsSection from './ProjectSection';
 import Marquee from './marquee';
 gsap.registerPlugin(ScrollTrigger);
-const ModelPage = lazy(() => import('./ModelPage'));
-// In App.jsx
 
 function App() {
-  const [isXRayActive, setIsXRayActive] = useState(true);
-  const [isLoading, setIsLoading] = useState(true); 
+  const [isXRayActive, setIsXRayActive] = useState(() => !matchMedia(desktopPointer).matches);
+  const [isLoading, setIsLoading] = useState(() => !window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [pendingTarget, setPendingTarget] = useState(null);
   const lenisRef = useRef(null);
-  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
-  const handleLoadingComplete = useCallback(() => {
-  setIsLoading(false);
-}, []);
-const handleMouseMove = (e) => {
-  setMousePos({
-    x: e.clientX,
-    y: e.clientY
-  });
-}
+  const handleLoadingComplete = useCallback(() => setIsLoading(false), []);
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -47,59 +33,29 @@ const handleMouseMove = (e) => {
 
     lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    const tick = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0, 0);
     return () => {
       lenis.destroy();
-      gsap.ticker.remove((time) => lenis.raf(time * 1000));
+      gsap.ticker.remove(tick);
     };
   }, []);
   useEffect(() => {
-  // 1. Calculate the threshold ONCE when the app first loads
-  const fixedHeroHeight = window.innerHeight;
-  const threshold = fixedHeroHeight * 0.8;
-
-  const handleScroll = () => {
-    const currentScroll = window.scrollY;
-
-    // 2. Use the stable threshold to completely stop the rapid flipping
-    if (currentScroll > threshold) {
-      setIsXRayActive(false);
-      setCanToggleXRay(false); 
-    } else {
-      setCanToggleXRay(true); 
-    }
-  };
-
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  return () => window.removeEventListener('scroll', handleScroll);
-}, []);
-const [canToggleXRay, setCanToggleXRay] = useState(true);
-
-useEffect(() => {
-  const handleScroll = () => {
-    const heroHeight = window.innerHeight;
-    const currentScroll = window.scrollY;
-
-    // 1. Auto-disable X-Ray when scrolling past hero
-    if (currentScroll > heroHeight * 0.8) {
-      setIsXRayActive(false);
-      setCanToggleXRay(false); // Lock the button
-    } else {
-      setCanToggleXRay(true); // Unlock when back at the top
-    }
-  };
-
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  return () => window.removeEventListener('scroll', handleScroll);
-}, []);
-  useScrollBreaker(lenisRef, ['home', 'about', 'Projects', 'contact'], 800);
+    const handleScroll = () => {
+      if (window.scrollY > window.innerHeight * 0.8) setIsXRayActive(false);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+  useScrollBreaker(lenisRef);
 
   return (
  <div 
-    onMouseMove={handleMouseMove} 
     className="relative w-full no-scrollbar"
+    data-cursor-preview={isXRayActive ? 'on' : 'off'}
   >
+    <CursorPreview ready={!isLoading} activate={setIsXRayActive} />
     {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
    <PageTransition 
       isTriggered={isTransitioning} 
@@ -129,14 +85,19 @@ useEffect(() => {
       toggleXRay={() => setIsXRayActive(!isXRayActive)} 
       startTransition={(targetId) => { setIsTransitioning(true); setPendingTarget(targetId); }}
       isLoading={isLoading} 
-      mousePos={mousePos} // Header gets the mousePos here
     />
 
     {/* 3. THE HERO: Stays sticky in the background. */}
     <div className='sticky top-0 h-[100dvh] z-0'>
-       <HeroReveal isXRayActive={isXRayActive} mousePos={mousePos} />
+       <HeroReveal isXRayActive={isXRayActive} />
     </div>
-    <div id="home" className="relative z-10 max-w-7xl bg-[#121212] max-w-[90%] mx-auto px-6" style={{ marginTop: '100vh' }}>  {/* ← keep open */}
+    <div id="home" className="relative z-10 max-w-7xl bg-[#121212] max-w-[90%] mx-auto px-6">  {/* ← keep open */}
+      <a className="pull-tab" href="#home" aria-label="Continue to the introduction"
+         onPointerDown={e => { if (e.pointerType === 'mouse') e.currentTarget.setPointerCapture(e.pointerId); }}
+         onPointerUp={e => { if (e.pointerType === 'mouse' && e.clientY < e.currentTarget.getBoundingClientRect().top) document.getElementById('home').scrollIntoView(); }}
+         draggable={false}>
+        <span aria-hidden="true">↑</span> Explore
+      </a>
       <Home startTransition={(targetId) => { 
         setIsTransitioning(true); 
         setPendingTarget(targetId); 

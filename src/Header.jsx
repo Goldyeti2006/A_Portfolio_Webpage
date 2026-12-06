@@ -35,7 +35,7 @@ export default function Header({ isXRayActive, toggleXRay, startTransition }) {
             <button 
               onClick={toggleXRay} 
               className="group hover:scale-110 transition-transform duration-300"
-              title="Toggle X-Ray"
+              id="xray-switch" aria-label="Toggle X-Ray" aria-pressed={isXRayActive} title="Toggle X-Ray"
             >
               {/* Ensure logo.png is in your public folder */}
               <img 

@@ -38,6 +38,7 @@ export default function LoadingScreen({ onComplete }) {
       pointerEvents: "none"
     }, "-=0.5"); // Start fading the screen slightly before the logo finishes moving
 
+    return () => tl.kill();
   }, [onComplete]);
 
   return (

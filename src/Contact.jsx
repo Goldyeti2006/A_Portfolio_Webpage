@@ -48,7 +48,7 @@ export default function Contact() {
         <div className="flex-col justify-center justify-between w-full lg:w-1/2 gap-6 mt-6">
         <div>
             {/* Using a placeholder custom font class 'font-gothic' - replace with yours */}
-            <h2 className="text-6xl text-[#fffdd0] vintage-font mb-4 tracking-wider">
+            <h2 data-scroll-stop className="text-6xl text-[#fffdd0] vintage-font mb-4 tracking-wider">
               Let's Talk
             </h2>
             <p className="text-lg leading-relaxed text-gray-400 py-4">
@@ -136,9 +136,7 @@ export default function Contact() {
 
         </div>
         </div>
-        <div className="mt-4 space-y-4">
-          <div><img src="/ME6.png" alt="Contact" className="w-full h-auto" /></div>
-        </div>
+
       </div>
     </section>
   );

@@ -1,0 +1,18 @@
+.cursor-demo,.cursor-idle { display: none; }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  [data-cursor-preview="off"] { --portfolio-cursor: url('/cursor-ink.svg') 2 2, auto; }
+  [data-cursor-preview="on"] { --portfolio-cursor: url('/cursor-scan.svg') 16 16, crosshair; }
+  #root [data-cursor-preview], #root [data-cursor-preview] * { cursor: var(--portfolio-cursor); }
+  #root [data-cursor-preview] :is(input,textarea,[contenteditable=true]) { cursor: text; }
+  .cursor-demo:not([hidden]),.cursor-idle:not([hidden]) { display: block; position: fixed; z-index: 350; pointer-events: none; }
+  .cursor-demo { width: 30px; height: 32px; background: url('/cursor-ink.svg') no-repeat; transform-origin: 2px 2px; }
+  .cursor-idle { border: 1px solid #998f7e; border-radius: 1em; padding: .3em .72em; color: #fff1d8; background: #242221; font: 500 13px/1.3 system-ui,sans-serif; }
+  [data-cursor-preview="on"] .cursor-idle { color: #fff1d8; border-color: #FF3831; }
+}
+.cursor-input-shield { display: none; }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  #root [data-cursor-preview] .cursor-input-shield:not([hidden]) {
+    display: block; position: fixed; inset: 0; z-index: 349; cursor: none;
+    overflow: hidden; overscroll-behavior: contain;
+  }
+}

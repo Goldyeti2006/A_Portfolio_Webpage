@@ -42,22 +42,23 @@ const LiveTerminal = () => {
 
 // --- MAIN COMPONENT ---
 // Notice we added { isXRayActive } right here:
-export default function HeroReveal({ isXRayActive, mousePos }) {
+export default function HeroReveal({ isXRayActive }) {
   const containerRef = useRef(null);
 
-  // This function decides if the hole punch exists or not
-  const getMaskStyle = () => {
-    if (!isXRayActive) return { maskImage: 'none', WebkitMaskImage: 'none' };
-
-    return {
-      WebkitMaskImage: `radial-gradient(circle at ${mousePos.x}px ${mousePos.y}px, transparent 150px, black 180px)`,
-      maskImage: `radial-gradient(circle at ${mousePos.x}px ${mousePos.y}px, transparent 150px, black 180px)`
-    };
+  const revealAt = (event) => {
+    const element = containerRef.current;
+    const bounds = element.getBoundingClientRect();
+    element.style.setProperty('--lens-x', (event.clientX - bounds.left) + 'px');
+    element.style.setProperty('--lens-y', (event.clientY - bounds.top) + 'px');
   };
+  const clearLens = () => containerRef.current.style.removeProperty('--lens-x');
 
   return (
-    <div ref={containerRef} // 3. Attach the ref here
-      className="relative w-full h-screen overflow-hidden cursor-crosshair bg-[#0a0a0a]"
+    <div ref={containerRef}
+      onPointerDown={revealAt} onPointerMove={revealAt}
+      onPointerLeave={clearLens} onPointerCancel={clearLens}
+      onPointerUp={e => { if (e.pointerType !== 'mouse') clearLens(); }}
+      className="hero-surface relative w-full h-full overflow-hidden cursor-crosshair bg-[#0a0a0a]"
     >
       {/* =========================================
           LAYER 1: THE SECURITY BACKEND (Dark) 
@@ -117,7 +118,7 @@ export default function HeroReveal({ isXRayActive, mousePos }) {
           ========================================= */}
       <div 
         className="absolute inset-0 flex flex-col items-center justify-center bg-[#FAF3E1] text-slate-900 p-10 z-10 pointer-events-none transition-all duration-700"
-        style={getMaskStyle()}
+        data-reveal={isXRayActive}
       >
        <div className="absolute left-6 top-1/2 -translate-y-1/2 z-20">
           <span 
@@ -150,12 +151,14 @@ export default function HeroReveal({ isXRayActive, mousePos }) {
          
          {/* Only show the hint if the X-Ray is actually on */}
          {isXRayActive && (
-             <p className="absolute bottom-10 text-sm font-semibold tracking-widest uppercase text-gray-400 animate-pulse">
-                Click the top rune logo to disable X-Ray
+             <p className="absolute bottom-16 text-sm font-semibold tracking-widest uppercase text-gray-400 animate-pulse">
+                <span className="hidden md:inline">Click the top rune logo to disable X-Ray</span>
+                <span className="md:hidden">Drag to reveal</span>
              </p>
          )}
       </div>
 
+      <div className="hero-touch-field" aria-hidden="true" />
     </div>
   );
 }

@@ -14,7 +14,7 @@ export default function ProjectFolder({ title, children, preview }) {
   return (
     <div className="w-full border-t border-gray-800 last:border-b">
       
-      <button
+      <button aria-expanded={isOpen}
         onClick={() => {
           setIsOpen(!isOpen);
           preview?.onLeave?.();
@@ -43,7 +43,7 @@ export default function ProjectFolder({ title, children, preview }) {
         isOpen ? 'grid-rows-[1fr] opacity-100 pb-10' : 'grid-rows-[0fr] opacity-0'
       }`}>
         <div className="overflow-hidden border-t border-gray-800">
-          <div className="pt-4">{children}</div>
+          <div className="pt-4">{isOpen && children}</div>
         </div>
       </div>
 

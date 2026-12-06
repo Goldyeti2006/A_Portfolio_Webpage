@@ -57,3 +57,90 @@ html, body {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+.hero-surface { touch-action: pan-y pinch-zoom; }
+.hero-surface [data-reveal="true"] {
+  --lens: radial-gradient(circle at var(--lens-x, -1000px) var(--lens-y, -1000px), transparent var(--lens-inner, 150px), black var(--lens-outer, 180px));
+  -webkit-mask-image: var(--lens);
+  mask-image: var(--lens);
+}
+.pull-tab {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 1px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .5rem 1.4rem;
+  min-height: 44px;
+  background: #121212;
+  color: #fffdd0;
+  border-radius: 1rem 1rem 0 0;
+  font: 600 .85rem/1.2 system-ui, sans-serif;
+  user-select: none;
+}
+.pull-tab span { color: #ff605b; font-size: 1.4rem; }
+.pull-tab:focus-visible { outline: 3px solid #ff3831; }
+@media (max-width: 767px) {
+  body { overflow-x: clip; }
+  .hero-surface { --lens-inner: 76px; --lens-outer: 98px; }
+  .hero-surface h1 { font-size: clamp(2.6rem, 10vw, 3.75rem); }
+  header nav > div { width: auto !important; }
+  header nav > div:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); }
+  header nav > div:last-child { gap: .35rem; }
+  header nav > div:last-child button { padding: .35rem; }
+  header nav > div:last-child button span { padding-inline: .2rem; font-size: 1rem; }
+  #home, #about, #Projects { max-width: 100%; padding-inline: 1rem; }
+  #home h1 { font-size: clamp(1.85rem, 8vw, 2.25rem); }
+  #home .text-7xl, #Projects .text-6xl { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+  #contact section { min-width: 0; width: 100%; padding-inline: .5rem; }
+  #contact a { overflow-wrap: anywhere; }
+  #contact .space-x-6 { gap: .5rem; padding-inline: 0; }
+  #contact .space-x-6 > * { margin-left: 0; }
+}
+@media (pointer: coarse) {
+  .hero-touch-field {
+    position: absolute;
+    inset: 14% 0 17%;
+    z-index: 11;
+    touch-action: pinch-zoom;
+  }
+}
+.hero-surface [data-reveal] {
+  background: #fbf0df;
+  isolation: isolate;
+  align-items: flex-start;
+  padding-inline: 8vw;
+}
+.hero-surface [data-reveal]::before {
+  content: "";
+  position: absolute;
+  inset: 6rem 0 0;
+  z-index: -1;
+  background: url('/portrait-ink.webp') right bottom / contain no-repeat;
+  pointer-events: none;
+}
+.hero-surface h1 {
+  width: 55%; text-align: left; font-size: clamp(3rem, 6vw, 6.5rem);
+}
+.hero-surface h1 + p { max-width: 45%; text-align: left; }
+.hero-surface .bottom-16 { left: 50%; width: max-content; transform: translateX(-50%); }
+@media (max-width: 700px) {
+  .hero-surface [data-reveal] {
+    align-items: center; justify-content: flex-start; padding-top: max(14svh, 5rem);
+  }
+  .hero-surface [data-reveal]::before {
+    inset: 40% 0 3rem;
+    background-position: center;
+  }
+  .hero-surface h1 { width: 95%; text-align: center; font-size: clamp(2rem,8vw,3.5rem); }
+  .hero-surface h1 + p { max-width: 90%; text-align: center; font-size: 1rem; }
+  .hero-surface .bottom-16 { background: #faf3e1; color: #302f2a; padding: .2rem .65rem; }
+}
+@media (max-width: 767px) {
+  #root > .no-scrollbar { overflow-x: clip; }
+}
+@media (min-width: 768px) and (pointer: fine) {
+  /* Leave enough scroll travel for the last heading to clear the fixed header. */
+  #contact { padding-bottom: 5rem; }
+}

@@ -1,0 +1,57 @@
+.about-profile {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(6rem, 11vw, 10rem) 0 clamp(4rem, 8vw, 8rem);
+  color: #efe9dc;
+  font: 400 1rem/1.65 "Segoe UI", system-ui, sans-serif;
+}
+.about-profile h2 {
+  margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+  padding-bottom: .25em;
+  border-bottom: 1px solid #514e48;
+  font: 400 clamp(3.8rem, 8vw, 7.2rem)/1 Georgia, serif;
+  letter-spacing: -.065em;
+}
+.about-profile h2 span, .about-separator { color: #ff6556; }
+.about-spread {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.35fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: start;
+}
+.about-profile figure { margin: 0; }
+.about-profile figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.about-profile figcaption {
+  margin-top: .7rem;
+  font: italic 1rem/1.4 Georgia, serif;
+  color: #c3bcad;
+}
+.about-story { max-width: 39rem; }
+.about-story p { margin: 0; font-size: clamp(1rem, 1.2vw, 1.12rem); color: #cfc9bd; }
+.about-story .about-intro {
+  margin: -.08em 0 .5em;
+  font: 400 clamp(2rem, 3.5vw, 3.35rem)/1.07 Georgia, serif;
+  letter-spacing: -.04em;
+  color: #f7f1e3;
+}
+.about-entry {
+  margin-top: 1.6rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #45423d;
+  display: grid;
+  grid-template-columns: 6.1rem 1fr;
+  gap: 1rem;
+}
+.about-entry h3 { margin: .27rem 0 0; font: 500 .82rem/1.5 "Segoe UI", system-ui, sans-serif; color: #e6dfd1; }
+.about-story .about-degree { color: #f2eee4; font-weight: 600; }
+.about-separator { margin-inline: .35em; }
+@media (max-width: 700px) {
+  .about-spread { grid-template-columns: 1fr; gap: 1.8rem; }
+  .about-profile figure { width: min(100%, 28rem); }
+  .about-entry { grid-template-columns: 1fr; gap: .4rem; }
+}
