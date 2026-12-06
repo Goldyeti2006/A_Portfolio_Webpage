@@ -10,33 +10,41 @@ export function useScrollBreaker(lenisRef) {
     let pauseTimer;
     let paused = false;
 
+    function releasePause() {
+      if (!paused) return;
+      clearTimeout(pauseTimer);
+      paused = false;
+      lenis.start();
+    }
+
+    function onWheelIntent({ deltaY }) {
+      // Lenis emits this before deciding whether to discard a paused wheel event.
+      if (deltaY < 0) releasePause();
+    }
+
     function onScroll({ scroll, isScrolling }) {
       const from = previous;
       previous = scroll;
-      if (paused || !desktop.matches || isScrolling !== 'smooth' || from === scroll) return;
+      if (paused || !desktop.matches || isScrolling !== 'smooth' || scroll <= from) return;
 
       const inset = header.getBoundingClientRect().bottom + 16;
-      const down = scroll > from;
-      const ordered = down ? headings : [...headings].reverse();
-      for (const heading of ordered) {
+      for (const heading of headings) {
         const stop = Math.round(heading.getBoundingClientRect().top + window.scrollY - inset);
-        if (!(down ? from < stop && scroll >= stop : from > stop && scroll <= stop)) continue;
+        if (from >= stop || scroll < stop) continue;
         paused = true;
         lenis.scrollTo(stop, { immediate: true, force: true });
         previous = stop;
         lenis.stop();
-        pauseTimer = setTimeout(() => {
-          lenis.start();
-          paused = false;
-        }, 380);
+        pauseTimer = setTimeout(releasePause, 380);
         break;
       }
     }
     lenis.on('scroll', onScroll);
+    lenis.on('virtual-scroll', onWheelIntent);
     return () => {
       lenis.off('scroll', onScroll);
-      clearTimeout(pauseTimer);
-      if (paused) lenis.start();
+      lenis.off('virtual-scroll', onWheelIntent);
+      releasePause();
     };
   }, [lenisRef]);
 }
